@@ -38,14 +38,13 @@ function Project({ name, images, link }) {
           <div key={src} style={{ opacity: i === active ? 1 : 0 }}><Media src={src} alt={`${name} view ${i + 1}`} /></div>
         ))}
       </div>
-      <div className="carousel"
-        onPointerEnter={(e) => mouse(e, true)} onPointerLeave={(e) => mouse(e, false)}
-        onTouchStart={() => setHold(true)} onTouchEnd={() => setHold(false)}>
+      <div className="carousel">
         <button className="arrow" aria-label="Previous" onClick={() => slide(-1)}>‹</button>
-        <div className="thumbs" ref={strip}>
+        <div className="thumbs" ref={strip} onTouchStart={() => setHold(true)} onTouchEnd={() => setHold(false)} onTouchCancel={() => setHold(false)}>
           {loop.map((src, i) => (
             <button key={i} className={src === images[active] ? 'on' : ''} aria-label="Show this photo"
-              onPointerEnter={(e) => e.pointerType === 'mouse' && setActive(images.indexOf(src))}
+              onPointerEnter={(e) => { mouse(e, true); if (e.pointerType === 'mouse') setActive(images.indexOf(src)) }}
+              onPointerLeave={(e) => mouse(e, false)}
               onClick={() => setActive(images.indexOf(src))}>
               <Media src={src} />
             </button>

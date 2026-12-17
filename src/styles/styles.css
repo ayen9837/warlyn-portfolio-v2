@@ -511,3 +511,30 @@ a {
 @media (max-width: 768px) {
   .contact form button { justify-self: center; }
 }
+img, video { -webkit-touch-callout: none; -webkit-user-drag: none; user-select: none; }
+
+.footer-home { padding: 60px 0 0; }
+.copy-bar { margin-top: 80px; padding: 90px 16px; background: #18191B; color: #F8F9FA; font-size: 15px; }
+
+.contact form button { justify-self: center; }
+.contact input::placeholder, .contact textarea::placeholder { color: #6C757D; opacity: .7; }
+
+/* video rows: pause only while the cursor is on an item */
+.marquee:hover .track, .marquee:focus-within .track { animation-play-state: running; }
+@media (hover: hover) { .marquee:has(.slide:hover) .track { animation-play-state: paused; } }
+
+.menu-btn { display: none; }
+@media (max-width: 1024px) {
+  .menu-btn { display: block; position: relative; z-index: 2; width: 40px; height: 40px; padding: 0; background: none; border: 0; color: inherit; cursor: pointer; }
+  .menu-btn span { position: absolute; left: 8px; width: 24px; height: 2px; background: currentColor; transition: .35s; }
+  .menu-btn span:nth-child(1) { top: 12px; }
+  .menu-btn span:nth-child(2) { top: 19px; }
+  .menu-btn span:nth-child(3) { top: 26px; }
+  .menu-btn.show { color: #18191B; }
+  .menu-btn.show span:nth-child(1) { top: 19px; transform: rotate(45deg); }
+  .menu-btn.show span:nth-child(2) { opacity: 0; }
+  .menu-btn.show span:nth-child(3) { top: 19px; transform: rotate(-45deg); }
+  .nav nav { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; position: fixed; inset: 0; z-index: 1; padding: 0; border-radius: 0; box-shadow: none; background: #F8F9FA; color: #6C757D; font-size: 28px; opacity: 0; visibility: hidden; transition: opacity .35s, visibility .35s; }
+  .nav nav.show { opacity: 1; visibility: visible; }
+}
+@media (max-width: 768px) { .copy-bar { margin-top: 40px; padding: 48px 16px; font-size: 11px; } }

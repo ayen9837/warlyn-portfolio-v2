@@ -15,7 +15,7 @@ export default function Graphic() {
     <h1 className="title">Graphic Designs</h1>
     <div className="mosaic">{graphics.map((g, i) => <button key={g} onClick={() => { setImg(g); setOpen(true) }}><Media src={g} alt={`Design ${i + 1}`} /></button>)}</div>
     <div className="wrap"><p className="caption">Graphic Design • Layout &amp; Visual Systems</p></div>
-    <div className="center"><Link to="/websites" className="pill">Websites &amp; Game</Link></div>
+    <div className="center"><Link to="/websites" className="pill">Websites </Link></div>
     <div className={`modal ${open ? 'open' : ''}`} onClick={() => setOpen(false)} role="dialog" aria-hidden={!open}>{img && <img src={img} alt="Full design" />}</div>
   </>
 }

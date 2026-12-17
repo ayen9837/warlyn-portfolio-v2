@@ -20,16 +20,18 @@ export default function Home() {
       <div className="head"><h2>Selected Works</h2><Link to="/kinetic-typography" className="pill" style={{ background: '#9D8189' }}>View All</Link></div>
       <div className="grid2">{categories.map((p, i) => <Link key={p.path} to={p.path} className={`work ${i === 4 ? 'wide' : ''}`}><Media src={p.preview} /><span>{p.title}</span></Link>)}</div>
     </section>
-    <section id="skills" className="tools"><h2>TOOLS</h2>
+    <section id="tools" className="tools"><h2>TOOLS</h2>
       {tools.length === 0 && <p className="hint">Add PNG logos to src/assets/logos/tools</p>}
       <ul>{tools.map(({ name, icon }, i) => <li key={icon} title={name} className="tool" style={{ animationDelay: `-${(i * 7) % 13 * 0.3}s` }}><img src={icon} alt={name} /></li>)}</ul></section>
     <section id="contact" className="wrap"><h2 style={{ textAlign: 'center' }}>GET IN TOUCH</h2>
       <div className="contact">
         <dl>{Object.entries(contact).map(([k, v]) => <div key={k}><dt><Icon name={k[0].toUpperCase() + k.slice(1)} />{k.toUpperCase()}</dt><dd>{v}</dd></div>)}</dl>
         <form onSubmit={send}>
-          {['name', 'email', 'subject'].map((n) => <label key={n}>{n.toUpperCase()}<input name={n} type={n === 'email' ? 'email' : 'text'} required={n !== 'subject'} /></label>)}
-          <label>MESSAGE<textarea name="message" rows="4" required /></label>
-          <button className="pill">Send message</button>
+        <label>NAME<input name="name" placeholder="ex: Joe Doe" required /></label>
+        <label>EMAIL<input name="email" type="email" placeholder="email@example.com" required /></label>
+        <label>SUBJECT<input name="subject" placeholder="What is this about?" /></label>
+        <label>MESSAGE<textarea name="message" rows="4" placeholder="Write your message here..." required /></label>
+        <button className="pill">Send message</button>
         </form>
       </div></section>
   </>
